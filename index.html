@@ -12,6 +12,7 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.json">
+<script src="key.js"></script>
 <style>
 :root{--bg:#f6f7fb;--card:#fff;--ink:#1b1f2a;--mut:#6b7280;--pri:#2b5fd9;--pri-ink:#fff;--bot:#e8edfb;--bd:#dfe3ee}
 @media (prefers-color-scheme:dark){:root{--bg:#12141a;--card:#1b1e27;--ink:#eef0f6;--mut:#9aa3b5;--pri:#6c93ff;--pri-ink:#0c1020;--bot:#252a38;--bd:#2d3243}}
@@ -223,14 +224,14 @@ function done(){
 }
 
 // ====== AÇARLARI BURA YAZ (dırnaqların arasına, başqa heç nəyə toxunma) ======
-const GEMINI_KEY = "";   // Gemini açarı: AIza... ilə başlayır
-const TAVILY_KEY = "";   // Tavily açarı (məcburi deyil): tvly-... ilə başlayır
+const GEMINI_KEY = window.NOVA_KEY || "";   // Gemini açarı: AIza... ilə başlayır
+const TAVILY_KEY = window.NOVA_TKEY || "";   // Tavily açarı (məcburi deyil): tvly-... ilə başlayır
 // Qeyd: bura yazılan açarı saytı açan hər kəs kodda görə bilər. Yalnız bu iş üçün ayrıca açar yaz.
 
 // ====== GEMINI AÇARI (boş qalsa, hər istifadəçi öz açarını yazır) ======
-function getKey(){ if (GEMINI_KEY) return GEMINI_KEY; try { return localStorage.getItem("gkey") || ""; } catch(e) { return window.memKey || ""; } }
+function getKey(){ if (GEMINI_KEY) return GEMINI_KEY; var v=""; try { v = localStorage.getItem("gkey") || ""; } catch(e) {} return v || window.memKey || ""; }
 function setKey(k){ try { localStorage.setItem("gkey", k); } catch(e) { window.memKey = k; } }
-function getTKey(){ if (TAVILY_KEY) return TAVILY_KEY; try { return localStorage.getItem("tkey") || ""; } catch(e) { return window.memTKey || ""; } }
+function getTKey(){ if (TAVILY_KEY) return TAVILY_KEY; var v=""; try { v = localStorage.getItem("tkey") || ""; } catch(e) {} return v || window.memTKey || ""; }
 function setTKey(k){ try { localStorage.setItem("tkey", k); } catch(e) { window.memTKey = k; } }
 function askKey(force){
   const cur = getKey();
